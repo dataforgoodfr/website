@@ -2,7 +2,7 @@
   "name": "d4g-website",
   "version": "0.0.1",
   "private": true,
-  "packageManager": "pnpm@10.17.0+sha512.fce8a3dd29a4ed2ec566fb53efbb04d8c44a0f05bc6f24a73046910fb9c3ce7afa35a0980500668fa3573345bd644644fa98338fa168235c80f4aa17aa17fbef",
+  "packageManager": "pnpm@12.3.4+sha512.961aa41fb077da3a04a441d9f8e15ebc0c96da8ef710b2eb67bf9ee7cb0610eabd48f1fd85f51cffe73846785fa0f87c56a3a872a1d893f8446741b5cce45457",
   "description": "A monorepo of nuxt packages",
   "author": "",
   "license": "ISC",
@@ -11,18 +11,20 @@
     "packages": "dotenv -- pnpm --filter",
     "frontend": "pnpm --filter frontend",
     "backend": "pnpm packages backend",
-    "lint": "eslint",
-    "lint:fix": "eslint --fix"
+    "lint": "pnpm --filter frontend run lint",
+    "lint:fix": "pnpm --filter frontend run lint:fix",
+    "typecheck": "pnpm --filter frontend run typecheck"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^4.16.2",
     "@eslint-react/eslint-plugin": "^1.52.2",
-    "@next/eslint-plugin-next": "^15.3.4",
+    "@next/eslint-plugin-next": "16.3.5",
     "dotenv-cli": "^8.0.0",
     "eslint": "^9.30.1",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
+    "eslint-plugin-storybook": "^9.1.6",
     "eslint-plugin-tailwindcss": "^3.18.0"
   },
   "dependencies": {

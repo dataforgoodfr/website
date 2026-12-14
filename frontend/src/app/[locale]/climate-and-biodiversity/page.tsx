@@ -1,13 +1,14 @@
 import React from 'react';
 import ClimatePage from './climate';
 import client from '@/lib/strapi-client';
+import { requireCmsData } from '@/lib/cms-guard';
 import { generateMetadataFromSeo } from '@/lib/utils';
 
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: { locale: string };
-}) {
+export async function generateMetadata(
+  props: { params: Promise<{ locale: string }> },
+) {
+  const { locale } = await props.params;
+
   const { data } = await fetchThematicPageData();
 
   if (!data?.data?.seo_meta) {
@@ -92,12 +93,11 @@ export type ThematicPageData = NonNullable<NonNullable<Awaited<ReturnType<typeof
 export type ThematicsData = NonNullable<NonNullable<Awaited<ReturnType<typeof fetchThematics>>["data"]>["data"]>;
 
 export default async function Page() {
-  const { data } = await fetchThematicPageData();
-  const { data: thematicsData } = await fetchThematics();
+  const themeResult = await fetchThematicPageData();
+  const thematicsResult = await fetchThematics();
 
-  if (!data?.data || !thematicsData?.data) {
-    return null;
-  }
+  const data = requireCmsData<ThematicPageData>(themeResult, 'singleton', '/climate-and-biodiversity');
+  const thematicsData = requireCmsData<ThematicsData>(thematicsResult, 'singleton', '/thematics');
 
-  return <ClimatePage data={data.data} thematicsData={thematicsData.data} />;
+  return <ClimatePage data={data} thematicsData={thematicsData} />;
 };

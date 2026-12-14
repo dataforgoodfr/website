@@ -1,12 +1,13 @@
 import client from '@/lib/strapi-client';
+import { requireCmsData } from '@/lib/cms-guard';
 import { generateMetadataFromSeo } from '@/lib/utils';
 import AboutPage from './about';
 
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: { locale: string };
-}) {
+export async function generateMetadata(
+  props: { params: Promise<{ locale: string }> },
+) {
+  const { locale } = await props.params;
+
   const { data } = await fetchAboutPageData();
 
   if (!data?.data?.seo_meta) {
@@ -74,12 +75,8 @@ export type AboutPageData = NonNullable<NonNullable<Awaited<ReturnType<typeof fe
 
 
 export default async function Page() {
-  const { data, error } = await fetchAboutPageData();
+  const result = await fetchAboutPageData();
+  const data = requireCmsData<AboutPageData>(result, 'singleton', '/about');
 
-  if (!data?.data) {
-    console.error(error);
-    return null;
-  }
-
-  return <AboutPage data={data.data} />;
+  return <AboutPage data={data} />;
 };
